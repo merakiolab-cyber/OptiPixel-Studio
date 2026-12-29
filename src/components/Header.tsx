@@ -86,13 +86,6 @@ export const Header: React.FC<HeaderProps> = ({
               <span className="text-base font-extrabold tracking-tight text-[#EDEDED] font-mono">
                 Opti<span className="text-[#3ECF8E]">Pixel</span> Studio
               </span>
-              <motion.span 
-                animate={{ scale: [1, 1.05, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
-                className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#3ECF8E]/10 text-[#3ECF8E] border border-[#3ECF8E]/30"
-              >
-                PRO RESIZER
-              </motion.span>
             </div>
             <p className="text-xs text-[#8E9296] hidden sm:block font-sans">
               Ultra-fast WebP / JPG / PNG converter & non-destructive resizer

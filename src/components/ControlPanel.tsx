@@ -31,6 +31,7 @@ interface ControlPanelProps {
   
   onApplyToAll: () => void;
   hasItems: boolean;
+  applyLabel?: string;
 }
 
 export const ControlPanel: React.FC<ControlPanelProps> = ({
@@ -50,6 +51,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
   setGlobalLockAspectRatio,
   onApplyToAll,
   hasItems,
+  applyLabel = 'Aplikovat na vše',
 }) => {
   return (
     <div className="w-full bg-[#121415] border border-[#232628] rounded-2xl p-5 sm:p-7 space-y-6 shadow-xl relative overflow-hidden">
@@ -63,7 +65,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
             <Sliders className="w-4 h-4" />
           </div>
           <h2 className="text-xs sm:text-sm font-bold text-[#EDEDED] uppercase tracking-wider font-mono">
-            Globální Nastavení Konverze & Resizu
+            Nastavení Konverze & Resizu
           </h2>
         </div>
 
@@ -76,7 +78,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
             className="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-[#17191A] hover:bg-[#1E2022] text-[#3ECF8E] border border-[#3ECF8E]/40 transition-colors flex items-center gap-1.5 shadow-md"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            <span>Aplikovat na vše</span>
+            <span>{applyLabel}</span>
           </motion.button>
         )}
       </div>
@@ -126,7 +128,6 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
           <p className="text-[11px] text-[#8E9296] italic">
             {globalTargetFormat === 'auto' && 'Automaticky převádí PNG/JPG na WebP. Pokud vložíte WebP, převede na JPG/PNG.'}
             {globalTargetFormat === 'webp' && 'WebP ušetří v průměru 70–80 % velkosti bez ztráty vizuální kvality.'}
-            {globalTargetFormat === 'jpeg' && 'Vhodné pro starší systémy nepodporující WebP.'}
             {globalTargetFormat === 'png' && 'Maximální PNG kvalita s plným zachováním průhlednosti.'}
           </p>
         </div>
@@ -199,11 +200,11 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
               </div>
             </motion.div>
           ) : (
-            <p className="text-[11px] text-[#8E9296] italic">
-              {qualityPreset === 'web'
-                ? 'Optimální vyvážení pro rychlé načítání webu (82% kvalita, nulový šum).'
-                : '100% bezztrátový převod bez kompresních artefaktů.'}
-            </p>
+            qualityPreset === 'max' && (
+              <p className="text-[11px] text-[#8E9296] italic">
+                100% bezztrátový převod bez kompresních artefaktů.
+              </p>
+            )
           )}
         </div>
 
@@ -320,11 +321,6 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
             </motion.div>
           )}
 
-          {resizeMode === 'original' && (
-            <p className="text-[11px] text-[#8E9296] italic">
-              Bezztrátové zachování původního rozlišení v pixelech.
-            </p>
-          )}
         </div>
       </div>
     </div>

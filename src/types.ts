@@ -4,8 +4,20 @@ export type QualityPreset = 'web' | 'max' | 'custom';
 
 export type ResizeMode = 'original' | 'scale' | 'custom_px';
 
+export interface ItemSettings {
+  targetFormat: TargetFormat;
+  qualityPreset: QualityPreset;
+  customQuality: number;
+  resizeMode: ResizeMode;
+  scalePercent: number;
+  targetWidth: number | '';
+  lockAspectRatio: boolean;
+}
+
 export interface ConversionItem {
   id: string;
+  /** Individuální nastavení exportu (zkopírované z panelu při nahrání nebo přes „Aplikovat“) */
+  settings: ItemSettings;
   originalFile: File;
   originalName: string;
   originalSize: number;

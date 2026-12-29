@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Zap, CheckCircle2, Loader2, ArrowRight } from 'lucide-react';
+import { Zap, CheckCircle2, Loader2, ArrowRight, X } from 'lucide-react';
 
 interface ConversionIndicatorProps {
   isConverting: boolean;
@@ -17,10 +17,17 @@ export const ConversionIndicator: React.FC<ConversionIndicatorProps> = ({
   currentFileName,
   targetFormat,
 }) => {
+  const [dismissed, setDismissed] = useState(false);
+
+  // Nový export znovu zobrazí hlášku
+  useEffect(() => {
+    if (isConverting) setDismissed(false);
+  }, [isConverting]);
+
   if (totalCount === 0) return null;
 
   const progressPercent = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
-  const isAllDone = completedCount === totalCount && !isConverting;
+  const isAllDone = completedCount === totalCount && !isConverting && !dismissed;
 
   return (
     <AnimatePresence mode="wait">
@@ -45,7 +52,7 @@ export const ConversionIndicator: React.FC<ConversionIndicatorProps> = ({
                 <div>
                   <div className="flex items-center gap-2">
                     <h4 className="text-sm font-bold text-[#EDEDED] font-mono flex items-center gap-1.5">
-                      <span>Probíhá automatická konverze & optimalizace...</span>
+                      <span>Probíhá export...</span>
                     </h4>
                     <span className="px-2 py-0.5 rounded-full bg-[#3ECF8E]/20 text-[#3ECF8E] text-[10px] font-mono font-bold uppercase tracking-wider animate-pulse">
                       Aktivní proces
@@ -88,7 +95,7 @@ export const ConversionIndicator: React.FC<ConversionIndicatorProps> = ({
               <div className="flex items-center justify-between text-[10px] font-mono text-[#8E9296]">
                 <span className="flex items-center gap-1 text-[#3ECF8E]">
                   <Zap className="w-3 h-3" />
-                  Konverze se spouští ihned po nahrání souboru
+                  Export podle globálního nastavení
                 </span>
                 <span>Canvas 100% Client-side</span>
               </div>
@@ -108,9 +115,18 @@ export const ConversionIndicator: React.FC<ConversionIndicatorProps> = ({
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>Konverze dokončena. Připraveno ke stažení.</span>
           </div>
-          <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-[#17191A] border border-[#232628] text-[#8E9296]">
-            {completedCount} {completedCount === 1 ? 'soubor' : completedCount < 5 ? 'soubory' : 'souborů'}
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-[#17191A] border border-[#232628] text-[#8E9296]">
+              {completedCount} {completedCount === 1 ? 'soubor' : completedCount < 5 ? 'soubory' : 'souborů'}
+            </span>
+            <button
+              onClick={() => setDismissed(true)}
+              className="p-1 rounded-md text-[#8E9296] hover:text-[#EDEDED] hover:bg-[#17191A] transition-colors"
+              title="Zavřít"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
         </motion.div>
       ) : null}
     </AnimatePresence>

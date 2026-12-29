@@ -1,4 +1,16 @@
-import { ConversionItem } from '../types';
+/** Bezpečnostní limity proti „obrázkovým bombám“ (malý soubor, obří rozměr) a přetečení paměti */
+export const MAX_SIDE_PX = 16384;
+export const MAX_TOTAL_PX = 100_000_000; // 100 Mpx
+
+/** Zkontroluje rozměr, vyhodí srozumitelnou chybu, když je obrázek moc velký */
+export function assertSafeDimensions(width: number, height: number, label = 'Obrázek') {
+  if (width > MAX_SIDE_PX || height > MAX_SIDE_PX) {
+    throw new Error(`${label} je moc velký (${width}×${height} px). Maximum je ${MAX_SIDE_PX} px na stranu.`);
+  }
+  if (width * height > MAX_TOTAL_PX) {
+    throw new Error(`${label} má moc pixelů (${Math.round(width * height / 1e6)} Mpx). Maximum je ${MAX_TOTAL_PX / 1e6} Mpx.`);
+  }
+}
 
 export function formatBytes(bytes: number, decimals: number = 2): string {
   if (bytes === 0) return '0 B';
@@ -54,11 +66,15 @@ export async function getImageDimensions(file: File): Promise<{ width: number; h
     reader.onload = (e) => {
       const img = new Image();
       img.onload = () => {
-        resolve({
-          width: img.naturalWidth || img.width,
-          height: img.naturalHeight || img.height,
-          previewUrl: e.target?.result as string,
-        });
+        const width = img.naturalWidth || img.width;
+        const height = img.naturalHeight || img.height;
+        try {
+          assertSafeDimensions(width, height);
+        } catch (err) {
+          reject(err);
+          return;
+        }
+        resolve({ width, height, previewUrl: e.target?.result as string });
       };
       img.onerror = () => reject(new Error('Chyba při zjišťování rozměrů obrázku'));
       img.src = e.target?.result as string;
@@ -153,6 +169,14 @@ export async function convertSingleImage(
 
         const targetWidth = Math.max(1, Math.round(customDimensions?.targetWidth ?? origWidth));
         const targetHeight = Math.max(1, Math.round(customDimensions?.targetHeight ?? origHeight));
+
+        try {
+          assertSafeDimensions(origWidth, origHeight);
+          assertSafeDimensions(targetWidth, targetHeight, 'Cílový rozměr');
+        } catch (err) {
+          reject(err);
+          return;
+        }
 
         const canvas = document.createElement('canvas');
         canvas.width = targetWidth;
