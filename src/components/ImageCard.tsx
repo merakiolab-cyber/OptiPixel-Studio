@@ -1,18 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { 
-  Download, 
-  Trash2, 
-  RefreshCw, 
-  Eye, 
-  Check, 
-  AlertCircle,
-  TrendingDown,
-  Lock,
-  Unlock,
-  Sliders,
-  Sparkles
-} from 'lucide-react';
+import { ArrowsClockwise, Check, DownloadSimple, Eye, Lock, LockOpen, SlidersHorizontal, Sparkle, Trash, TrendDown, WarningCircle } from '@phosphor-icons/react';
 import { ConversionItem } from '../types';
 import { formatBytes } from '../utils/converter';
 
@@ -89,7 +77,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
       {/* High Savings Celebration Sparkle Tag */}
       {savingsPercent >= 50 && (
         <div className="absolute top-0 right-0 bg-[#3ECF8E]/10 border-b border-l border-[#3ECF8E]/30 px-3 py-1 rounded-bl-xl text-[10px] font-mono text-[#3ECF8E] font-bold flex items-center gap-1">
-          <Sparkles className="w-3 h-3 animate-spin" />
+          <Sparkle className="w-3 h-3 animate-spin" />
           <span>Skvělá úspora -{savingsPercent}%</span>
         </div>
       )}
@@ -122,7 +110,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
                 </>
               ) : item.status === 'processing' ? (
                 <>
-                  <RefreshCw className="w-2.5 h-2.5 animate-spin text-[#3ECF8E]" />
+                  <ArrowsClockwise className="w-2.5 h-2.5 animate-spin text-[#3ECF8E]" />
                   <span>{targetExt}</span>
                 </>
               ) : (
@@ -152,7 +140,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
 
               {item.status === 'processing' && (
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#3ECF8E]/15 border border-[#3ECF8E]/40 text-[10px] font-mono font-bold text-[#3ECF8E] animate-pulse">
-                  <RefreshCw className="w-3 h-3 animate-spin text-[#3ECF8E]" />
+                  <ArrowsClockwise className="w-3 h-3 animate-spin text-[#3ECF8E]" />
                   <span>Probíhá konverze...</span>
                 </span>
               )}
@@ -199,7 +187,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
                   }`}>
                     {savedBytes > 0 ? (
                       <>
-                        <TrendingDown className="w-3.5 h-3.5 text-[#3ECF8E]" />
+                        <TrendDown className="w-3.5 h-3.5 text-[#3ECF8E]" />
                         <span>-{savingsPercent}% ({formatBytes(savedBytes)} méně)</span>
                       </>
                     ) : (
@@ -224,14 +212,14 @@ export const ImageCard: React.FC<ImageCardProps> = ({
 
             {item.status === 'processing' && (
               <div className="flex items-center gap-2 text-xs text-[#3ECF8E] font-mono pt-1">
-                <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                <ArrowsClockwise className="w-3.5 h-3.5 animate-spin" />
                 <span>Zpracovávám konverzi a resample...</span>
               </div>
             )}
 
             {item.status === 'error' && (
               <div className="flex items-center gap-1.5 text-xs text-red-400 font-mono pt-1">
-                <AlertCircle className="w-3.5 h-3.5" />
+                <WarningCircle className="w-3.5 h-3.5" />
                 <span>{item.error || 'Chyba konverze'}</span>
               </div>
             )}
@@ -263,7 +251,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
                 }`}
                 title="Upravit rozměry a formát"
               >
-                <Sliders className="w-4 h-4" />
+                <SlidersHorizontal className="w-4 h-4" />
               </motion.button>
 
               <motion.button
@@ -272,7 +260,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
                 onClick={() => onDownload(item)}
                 className="px-4 py-2 rounded-xl bg-[#3ECF8E] hover:bg-[#34B27B] text-[#0C0D0E] font-bold text-xs flex items-center gap-1.5 transition-colors shadow-md"
               >
-                <Download className="w-3.5 h-3.5" />
+                <DownloadSimple className="w-3.5 h-3.5" />
                 <span>Stáhnout</span>
               </motion.button>
             </>
@@ -285,7 +273,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
             className="p-2.5 rounded-xl bg-[#17191A] hover:bg-red-500/10 text-[#8E9296] hover:text-red-400 border border-[#232628] hover:border-red-500/30 transition-colors"
             title="Smazat položku"
           >
-            <Trash2 className="w-4 h-4" />
+            <Trash className="w-4 h-4" />
           </motion.button>
         </div>
       </div>
@@ -344,7 +332,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
                   }`}
                   title={lockAspect ? 'Zámek poměru stran' : 'Neuzamčeno'}
                 >
-                  {lockAspect ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
+                  {lockAspect ? <Lock className="w-3.5 h-3.5" /> : <LockOpen className="w-3.5 h-3.5" />}
                 </button>
 
                 <div className="flex-1">

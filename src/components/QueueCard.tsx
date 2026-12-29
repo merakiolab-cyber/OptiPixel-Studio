@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Play, Trash2, RefreshCw, AlertCircle, ArrowRight, Check, ImageOff } from 'lucide-react';
+import { ArrowRight, ArrowsClockwise, Check, ImageBroken, Play, Trash, WarningCircle } from '@phosphor-icons/react';
 import { ConversionItem } from '../types';
 import { formatBytes } from '../utils/converter';
 
@@ -12,7 +12,7 @@ export const RoundCheck: React.FC<{ checked: boolean }> = ({ checked }) => (
     }`}
     aria-hidden="true"
   >
-    {checked && <Check className="w-3 h-3 text-[#0C0D0E]" strokeWidth={3.5} />}
+    {checked && <Check className="w-3 h-3 text-[#0C0D0E]" weight="bold" />}
   </span>
 );
 
@@ -50,7 +50,7 @@ export const QueueCard: React.FC<QueueCardProps> = ({ item, plannedLabel, select
           <img src={item.originalPreview} alt={item.originalName} className="w-full h-full object-cover" />
         ) : (
           <div className="w-full h-full flex items-center justify-center text-[#5C6064]">
-            <ImageOff className="w-5 h-5" />
+            <ImageBroken className="w-5 h-5" />
           </div>
         )}
       </div>
@@ -64,7 +64,7 @@ export const QueueCard: React.FC<QueueCardProps> = ({ item, plannedLabel, select
         </div>
         {item.status === 'error' ? (
           <div className="flex items-center gap-1.5 text-[11px] text-red-400 font-mono">
-            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+            <WarningCircle className="w-3.5 h-3.5 shrink-0" />
             <span className="truncate">{item.error || 'Chyba konverze'}</span>
           </div>
         ) : (
@@ -87,7 +87,7 @@ export const QueueCard: React.FC<QueueCardProps> = ({ item, plannedLabel, select
               : 'bg-[#3ECF8E] hover:bg-[#34B27B] text-[#0C0D0E]'
           }`}
         >
-          {isProcessing ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5" />}
+          {isProcessing ? <ArrowsClockwise className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5" />}
           <span>{isProcessing ? 'Exportuji...' : 'Exportovat'}</span>
         </motion.button>
 
@@ -99,7 +99,7 @@ export const QueueCard: React.FC<QueueCardProps> = ({ item, plannedLabel, select
           className="p-2 rounded-lg bg-[#17191A] hover:bg-red-500/10 text-[#8E9296] hover:text-red-400 border border-[#232628] hover:border-red-500/30 transition-colors disabled:opacity-40"
           title="Odebrat ze seznamu"
         >
-          <Trash2 className="w-4 h-4" />
+          <Trash className="w-4 h-4" />
         </motion.button>
       </div>
     </motion.div>

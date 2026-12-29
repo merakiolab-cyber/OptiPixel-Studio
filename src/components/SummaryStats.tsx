@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { TrendingDown, FileImage, HardDrive, Sparkles } from 'lucide-react';
+import { FileImage, HardDrive, Sparkle, TrendDown } from '@phosphor-icons/react';
 import { formatBytes } from '../utils/converter';
 
 interface SummaryStatsProps {
@@ -63,7 +63,7 @@ export const SummaryStats: React.FC<SummaryStatsProps> = ({
         <div className="absolute top-0 right-0 w-28 h-28 bg-[#3ECF8E]/10 rounded-full blur-2xl pointer-events-none" />
         <div>
           <span className="text-[11px] font-mono uppercase text-[#3ECF8E] font-bold flex items-center gap-1">
-            <Sparkles className="w-3 h-3" />
+            <Sparkle className="w-3 h-3" />
             Celková úspora dat
           </span>
           <div className="text-xl font-extrabold font-mono text-[#3ECF8E] mt-1 flex flex-wrap items-baseline gap-x-2">
@@ -72,7 +72,7 @@ export const SummaryStats: React.FC<SummaryStatsProps> = ({
           </div>
         </div>
         <div className="hidden xl:flex w-9 h-9 shrink-0 rounded-xl bg-[#3ECF8E]/15 border border-[#3ECF8E]/40 items-center justify-center text-[#3ECF8E] shadow-md">
-          <TrendingDown className="w-6 h-6" />
+          <TrendDown className="w-6 h-6" />
         </div>
       </motion.div>
     </motion.div>

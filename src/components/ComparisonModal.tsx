@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Eye, Download } from 'lucide-react';
+import { DownloadSimple, Eye, X } from '@phosphor-icons/react';
 import { ConversionItem } from '../types';
 import { formatBytes } from '../utils/converter';
 
@@ -184,7 +184,7 @@ export const ComparisonModal: React.FC<ComparisonModalProps> = ({
               onClick={() => onDownload(item)}
               className="px-5 py-2.5 rounded-xl bg-[#3ECF8E] hover:bg-[#34B27B] text-[#0C0D0E] font-bold text-xs flex items-center gap-2 transition-colors shadow-lg"
             >
-              <Download className="w-4 h-4" />
+              <DownloadSimple className="w-4 h-4" />
               <span>Stáhnout</span>
             </motion.button>
           </div>

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Zap, CheckCircle2, Loader2, ArrowRight, X } from 'lucide-react';
+import { ArrowRight, CheckCircle, CircleNotch, Lightning, X } from '@phosphor-icons/react';
 
 interface ConversionIndicatorProps {
   isConverting: boolean;
@@ -47,7 +47,7 @@ export const ConversionIndicator: React.FC<ConversionIndicatorProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-[#3ECF8E]/15 border border-[#3ECF8E]/40 flex items-center justify-center text-[#3ECF8E] shrink-0">
-                  <Loader2 className="w-5 h-5 animate-spin" />
+                  <CircleNotch className="w-5 h-5 animate-spin" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
@@ -94,7 +94,7 @@ export const ConversionIndicator: React.FC<ConversionIndicatorProps> = ({
               </div>
               <div className="flex items-center justify-between text-[10px] font-mono text-[#8E9296]">
                 <span className="flex items-center gap-1 text-[#3ECF8E]">
-                  <Zap className="w-3 h-3" />
+                  <Lightning className="w-3 h-3" />
                   Export podle globálního nastavení
                 </span>
                 <span>Canvas 100% Client-side</span>
@@ -112,7 +112,7 @@ export const ConversionIndicator: React.FC<ConversionIndicatorProps> = ({
           className="w-full bg-[#121415] border border-[#3ECF8E]/30 bg-[#3ECF8E]/5 rounded-xl px-4 py-3 flex items-center justify-between gap-3 shadow-md"
         >
           <div className="flex items-center gap-2.5 text-xs sm:text-sm font-mono font-bold text-[#3ECF8E]">
-            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <CheckCircle className="w-4 h-4 shrink-0" />
             <span>Konverze dokončena. Připraveno ke stažení.</span>
           </div>
           <div className="flex items-center gap-2">

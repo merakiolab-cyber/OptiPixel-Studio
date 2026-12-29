@@ -11,7 +11,7 @@ This document acts as the persistent memory and architectural registry for OptiP
 - **Language**: TypeScript 5.8+ (Strict mode)
 - **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`, `autoprefixer`)
 - **Animation**: Motion (`motion`)
-- **Icons**: Lucide React (`lucide-react`)
+- **Icons**: Phosphor Icons (`@phosphor-icons/react`)
 - **Archive Generation**: JSZip (`jszip`)
 - **Build Tool**: Vite 6+
 - **Desktop Runtime**: Tauri v2 (Rust 2024 edition, WebView2 on Windows 11)

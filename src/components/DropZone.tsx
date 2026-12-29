@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Upload, Sparkles } from 'lucide-react';
+import { Sparkle, UploadSimple } from '@phosphor-icons/react';
 
 interface DropZoneProps {
   onFilesSelected: (files: FileList | File[]) => void;
@@ -91,14 +91,14 @@ export const DropZone: React.FC<DropZoneProps> = ({ onFilesSelected }) => {
           className="relative"
         >
           <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#17191A] border border-[#2E3235] group-hover:border-[#3ECF8E]/50 flex items-center justify-center text-[#3ECF8E] shadow-2xl transition-colors">
-            <Upload className="w-8 h-8 sm:w-10 sm:h-10 text-[#3ECF8E]" />
+            <UploadSimple className="w-8 h-8 sm:w-10 sm:h-10 text-[#3ECF8E]" />
           </div>
           <motion.div 
             animate={{ rotate: 360 }}
             transition={{ duration: 6, repeat: Infinity, ease: 'linear' }}
             className="absolute -top-1 -right-1 bg-[#3ECF8E] text-[#0C0D0E] rounded-full p-1.5 shadow-lg"
           >
-            <Sparkles className="w-3.5 h-3.5" />
+            <Sparkle className="w-3.5 h-3.5" />
           </motion.div>
         </motion.div>
 

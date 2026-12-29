@@ -23,7 +23,7 @@ import {
   getImageDimensions,
   getExtension 
 } from './utils/converter';
-import { Download, Trash2, Play } from 'lucide-react';
+import { DownloadSimple, Play, Trash } from '@phosphor-icons/react';
 import { openUrl } from '@tauri-apps/plugin-opener';
 
 const AUTHOR_URL = 'https://merak-visual.vercel.app/';
@@ -553,7 +553,7 @@ export default function App() {
                     className="px-3.5 py-2 text-xs font-mono font-medium text-[#8E9296] hover:text-red-400 bg-[#121415] hover:bg-red-500/10 border border-[#232628] hover:border-red-500/30 rounded-xl transition-colors flex items-center gap-1.5 shadow-sm disabled:opacity-40"
                     title="Smazat všechny zpracované položky"
                   >
-                    <Trash2 className="w-3.5 h-3.5 text-red-400" />
+                    <Trash className="w-3.5 h-3.5 text-red-400" />
                     <span>Vymazat vše</span>
                   </motion.button>
 
@@ -569,7 +569,7 @@ export default function App() {
                     }`}
                     title="Stáhnout všechny hotové obrázky v jednom ZIP souboru"
                   >
-                    <Download className={`w-3.5 h-3.5 ${isZipping ? 'animate-bounce' : ''}`} />
+                    <DownloadSimple className={`w-3.5 h-3.5 ${isZipping ? 'animate-bounce' : ''}`} />
                     <span>
                       {isZipping ? 'Balím ZIP...' : `Stáhnout ZIP (${completedItems.length})`}
                     </span>

@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Trash2, AlertTriangle, X } from 'lucide-react';
+import { Trash, Warning, X } from '@phosphor-icons/react';
 import { ConversionItem } from '../types';
 import { formatBytes } from '../utils/converter';
 
@@ -67,7 +67,7 @@ export const ConfirmDeleteModal: React.FC<ConfirmDeleteModalProps> = ({
           {/* Header Icon + Title */}
           <div className="flex items-start gap-4">
             <div className="w-11 h-11 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center justify-center shrink-0 text-red-400">
-              <AlertTriangle className="w-5 h-5" />
+              <Warning className="w-5 h-5" />
             </div>
             <div className="space-y-1 pr-6">
               <h3 className="text-base font-bold text-[#EDEDED] font-mono">
@@ -126,7 +126,7 @@ export const ConfirmDeleteModal: React.FC<ConfirmDeleteModalProps> = ({
               className="px-4 py-2 text-xs font-mono font-bold rounded-xl text-white bg-red-600 hover:bg-red-500 transition-colors flex items-center gap-1.5 shadow-lg shadow-red-600/20"
               autoFocus
             >
-              <Trash2 className="w-3.5 h-3.5" />
+              <Trash className="w-3.5 h-3.5" />
               <span>{isAll ? 'Ano, vymazat vše' : 'Ano, smazat'}</span>
             </motion.button>
           </div>

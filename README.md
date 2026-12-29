@@ -49,22 +49,6 @@
 
 ---
 
-## 🛡️ Bezpečnostní audit (GitHub Ready)
-
-Aplikace byla před zveřejněním na GitHub zkontrolována z hlediska bezpečnosti a ochrany dat:
-
-| Bezpečnostní aspekt | Stav | Podrobnosti |
-|---|---|---|
-| **Placené služby / API** | ✅ **Žádné (0 Kč / $0)** | Žádné napojení na placené konvertory (CloudConvert, TinyPNG apod.) ani placené AI modely. |
-| **Odesílání dat (Síť)** | ✅ **0 síťových požadavků** | Kód neobsahuje žádné `fetch`, `axios` ani `WebSocket` volání pro zpracování souborů. |
-| **Telemetrie a sledování** | ✅ **Žádná telemetrie** | Žádné Google Analytics, trackery, cookie bannery ani reklamní skripty. |
-| **API klíče a tajná data** | ✅ **Žádné tajné klíče** | Repozitář neobsahuje žádné tokeny, privátní klíče ani `.env` tajemství. |
-| **Zranitelnosti závislostí** | ✅ **0 zranitelností** | Čistý audit závislostí (`npm audit: 0 vulnerabilities`). |
-| **Správa paměti v prohlížeči** | ✅ **Chráněno** | Všechny dočasné `blob:` URL adresy jsou po stažení bezpečně uvolněny přes `URL.revokeObjectURL`. |
-| **XSS & Injection ochrana** | ✅ **Chráněno** | Žádný `dangerouslySetInnerHTML`, žádný `eval()`. Vstupní soubory prochází validací MIME typů. |
-
----
-
 ## 🛠️ Použité technologie
 
 | Technologie | Účel |

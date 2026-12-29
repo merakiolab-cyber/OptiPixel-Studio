@@ -1,15 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { 
-  Sliders, 
-  FileCode, 
-  Scaling, 
-  Lock, 
-  Unlock, 
-  Zap, 
-  RotateCcw,
-  Sparkles
-} from 'lucide-react';
+import { ArrowCounterClockwise, ArrowsOut, FileCode, Lightning, Lock, LockOpen, SlidersHorizontal, Sparkle } from '@phosphor-icons/react';
 import { TargetFormat, QualityPreset, ResizeMode } from '../types';
 
 interface ControlPanelProps {
@@ -62,7 +53,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
       <div className="flex items-center justify-between pb-4 border-b border-[#232628]">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-lg bg-[#17191A] border border-[#2E3235] flex items-center justify-center text-[#3ECF8E]">
-            <Sliders className="w-4 h-4" />
+            <SlidersHorizontal className="w-4 h-4" />
           </div>
           <h2 className="text-xs sm:text-sm font-bold text-[#EDEDED] uppercase tracking-wider font-mono">
             Nastavení Konverze & Resizu
@@ -77,7 +68,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
             onClick={onApplyToAll}
             className="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-[#17191A] hover:bg-[#1E2022] text-[#3ECF8E] border border-[#3ECF8E]/40 transition-colors flex items-center gap-1.5 shadow-md"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
+            <ArrowCounterClockwise className="w-3.5 h-3.5" />
             <span>{applyLabel}</span>
           </motion.button>
         )}
@@ -136,7 +127,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <label className="text-xs font-semibold text-[#8E9296] uppercase tracking-wider font-mono flex items-center gap-1.5">
-              <Zap className="w-3.5 h-3.5 text-[#3ECF8E]" />
+              <Lightning className="w-3.5 h-3.5 text-[#3ECF8E]" />
               Míra Komprese / Kvalita
             </label>
             <motion.span 
@@ -212,7 +203,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <label className="text-xs font-semibold text-[#8E9296] uppercase tracking-wider font-mono flex items-center gap-1.5">
-              <Scaling className="w-3.5 h-3.5 text-[#3ECF8E]" />
+              <ArrowsOut className="w-3.5 h-3.5 text-[#3ECF8E]" />
               Rozměry v PX / Změna Velikosti
             </label>
           </div>
@@ -308,7 +299,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
                   }`}
                   title={globalLockAspectRatio ? 'Zachovat poměr stran' : 'Volné rozměry'}
                 >
-                  {globalLockAspectRatio ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
+                  {globalLockAspectRatio ? <Lock className="w-3.5 h-3.5" /> : <LockOpen className="w-3.5 h-3.5" />}
                 </motion.button>
 
                 <div className="flex-1">

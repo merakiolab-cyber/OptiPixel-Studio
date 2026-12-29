@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { ShieldCheck } from 'lucide-react';
+import { ShieldCheck } from '@phosphor-icons/react';
 
 // Configuration for 4x4 matrix of independently blinking digital pixels
 const LOGO_PIXELS = [
